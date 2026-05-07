@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生日快乐，范永正宝宝</title>
+  <style>
+    :root {
+      --rose: #ff7f9f;
+      --rose-soft: #ffd6df;
+      --peach: #ffe4cf;
+      --cream: #fff8f1;
+      --mint: #d8f3dc;
+      --ink: #4c3f3f;
+      --muted: #8b7575;
+      --white: #fffdfb;
+      --shadow: 0 18px 45px rgba(129, 73, 88, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(255, 214, 223, 0.9), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(216, 243, 220, 0.75), transparent 25%),
+        linear-gradient(145deg, var(--cream), #fff2f6 46%, #f9fff6);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 127, 159, 0.38);
+      animation: drift 9s linear infinite;
+    }
+
+    .sparkles span:nth-child(1) { left: 8%; top: 86%; animation-delay: -1s; }
+    .sparkles span:nth-child(2) { left: 22%; top: 92%; animation-delay: -4s; background: rgba(255, 193, 111, 0.42); }
+    .sparkles span:nth-child(3) { left: 44%; top: 88%; animation-delay: -2.4s; }
+    .sparkles span:nth-child(4) { left: 62%; top: 94%; animation-delay: -6s; background: rgba(110, 201, 155, 0.36); }
+    .sparkles span:nth-child(5) { left: 78%; top: 90%; animation-delay: -3.5s; }
+    .sparkles span:nth-child(6) { left: 91%; top: 84%; animation-delay: -7s; background: rgba(255, 193, 111, 0.42); }
+
+    @keyframes drift {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      12% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.8); opacity: 0; }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 72px 22px;
+    }
+
+    .inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      min-height: 92vh;
+      padding-top: 40px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--rose);
+      font-weight: 700;
+      letter-spacing: 0;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 127, 159, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 253, 251, 0.7);
+    }
+
+    .kicker::before,
+    .kicker::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--rose);
+    }
+
+    h1 {
+      margin: 26px auto 18px;
+      max-width: 920px;
+      color: #f05e86;
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: clamp(3rem, 9vw, 6.8rem);
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2.2vw, 1.45rem);
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #ff7f9f, #ffa0b4);
+      box-shadow: 0 12px 28px rgba(255, 127, 159, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button.secondary {
+      color: #f05e86;
+      background: rgba(255, 253, 251, 0.78);
+      border: 1px solid rgba(255, 127, 159, 0.32);
+      box-shadow: none;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(255, 127, 159, 0.32);
+    }
+
+    .music-note {
+      margin-top: 16px;
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .photo-strip {
+      margin-top: 54px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+
+    .polaroid {
+      min-height: 260px;
+      padding: 13px 13px 20px;
+      background: var(--white);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transform: rotate(var(--tilt));
+    }
+
+    .polaroid:nth-child(2) {
+      min-height: 300px;
+    }
+
+    .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      color: rgba(76, 63, 63, 0.58);
+      background:
+        linear-gradient(135deg, rgba(255, 214, 223, 0.88), rgba(255, 228, 207, 0.82)),
+        repeating-linear-gradient(45deg, transparent 0 12px, rgba(255,255,255,0.28) 12px 24px);
+      text-align: center;
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: none;
+      border-radius: 5px;
+    }
+
+    .polaroid.has-image .photo-slot {
+      display: none;
+    }
+
+    .polaroid.has-image img {
+      display: block;
+    }
+
+    .caption {
+      margin: 12px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    .gallery-intro {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      text-align: center;
+      font-size: 1.06rem;
+      line-height: 1.9;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .mini-photo {
+      min-height: 235px;
+      padding: 10px 10px 16px;
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.86);
+      border: 1px solid rgba(255, 127, 159, 0.16);
+      box-shadow: 0 12px 30px rgba(129, 73, 88, 0.1);
+      transform: translateY(0);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mini-photo:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(129, 73, 88, 0.15);
+    }
+
+    .mini-photo img {
+      display: none;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .mini-photo.has-image img {
+      display: block;
+    }
+
+    .mini-photo.has-image .photo-slot {
+      display: none;
+    }
+
+    .mini-photo .photo-slot {
+      aspect-ratio: 1 / 1;
+      font-size: 0.95rem;
+    }
+
+    .mini-photo p {
+      margin: 10px 4px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      color: #f05e86;
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      text-align: center;
+      line-height: 1.18;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .card {
+      min-height: 230px;
+      padding: 30px 24px;
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.78);
+      border: 1px solid rgba(255, 127, 159, 0.18);
+      box-shadow: var(--shadow);
+    }
+
+    .card-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: #f05e86;
+      background: linear-gradient(135deg, var(--rose-soft), var(--mint));
+      font-weight: 800;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .card p,
+    .letter p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .wish-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .wish-line {
+      padding: 18px 20px;
+      border-radius: 8px;
+      color: var(--muted);
+      line-height: 1.75;
+      background: rgba(255, 253, 251, 0.78);
+      border: 1px solid rgba(255, 127, 159, 0.16);
+      box-shadow: 0 10px 24px rgba(129, 73, 88, 0.08);
+    }
+
+    .wish-line strong {
+      color: #f05e86;
+      margin-right: 8px;
+    }
+
+    .timeline {
+      max-width: 780px;
+      margin: 36px auto 0;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 8px;
+      width: 2px;
+      background: linear-gradient(var(--rose), var(--mint));
+      border-radius: 999px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      padding: 22px 24px;
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.78);
+      border: 1px solid rgba(255, 127, 159, 0.15);
+      box-shadow: 0 10px 24px rgba(129, 73, 88, 0.08);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 27px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 3px solid var(--rose);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 8px;
+      color: #f05e86;
+      font-size: 1.08rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .letter {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 54px);
+      border-radius: 8px;
+      background: rgba(255, 253, 251, 0.82);
+      border: 1px solid rgba(255, 127, 159, 0.2);
+      box-shadow: var(--shadow);
+    }
+
+    .letter p + p {
+      margin-top: 18px;
+    }
+
+    .signature {
+      margin-top: 34px;
+      color: #f05e86;
+      text-align: right;
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: 1.55rem;
+    }
+
+    .wish-panel {
+      text-align: center;
+    }
+
+    .cake {
+      width: min(320px, 72vw);
+      margin: 30px auto;
+      position: relative;
+    }
+
+    .flame {
+      width: 22px;
+      height: 34px;
+      margin: 0 auto -4px;
+      border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(#fff8b8, #ff9a5c 72%);
+      box-shadow: 0 0 24px rgba(255, 154, 92, 0.7);
+      transform-origin: bottom;
+      animation: flicker 0.95s ease-in-out infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: rotate(-4deg) scale(0.96); }
+      to { transform: rotate(5deg) scale(1.06); }
+    }
+
+    .candle {
+      width: 18px;
+      height: 58px;
+      margin: 0 auto;
+      border-radius: 7px;
+      background: repeating-linear-gradient(135deg, white 0 8px, #ff9db3 8px 16px);
+    }
+
+    .cake-body {
+      height: 135px;
+      border-radius: 28px 28px 14px 14px;
+      background: linear-gradient(#ffd6df 0 42%, #ff93ad 42% 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 12% 36%, white 0 8px, transparent 9px),
+        radial-gradient(circle at 38% 68%, white 0 7px, transparent 8px),
+        radial-gradient(circle at 67% 32%, white 0 8px, transparent 9px),
+        radial-gradient(circle at 88% 66%, white 0 7px, transparent 8px);
+      opacity: 0.8;
+    }
+
+    .base {
+      height: 32px;
+      width: 86%;
+      margin: -2px auto 0;
+      border-radius: 0 0 18px 18px;
+      background: #f7c58d;
+      box-shadow: 0 10px 26px rgba(129, 73, 88, 0.12);
+    }
+
+    .wish-message {
+      margin-top: 20px;
+      min-height: 34px;
+      color: #f05e86;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 34px 18px 44px;
+      text-align: center;
+      color: rgba(76, 63, 63, 0.55);
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 14px;
+      top: -20px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall 1.6s ease-in forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 820px) {
+      section {
+        padding: 56px 18px;
+      }
+
+      .photo-strip,
+      .gallery-grid,
+      .cards,
+      .wish-list {
+        grid-template-columns: 1fr;
+      }
+
+      .polaroid,
+      .polaroid:nth-child(2) {
+        min-height: unset;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/bgm.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="page">
+    <section class="hero">
+      <div class="inner reveal visible">
+        <div class="kicker">给最特别的你</div>
+        <h1>生日快乐，范永正宝宝</h1>
+        <p class="subtitle">
+          愿今天的风都温柔一点，愿所有可爱的幸运都慢慢靠近你。
+          这一页，藏着梁可想认真送给你的祝福。
+        </p>
+        <div class="hero-actions">
+          <button class="button" id="musicButton" type="button">播放 BGM</button>
+          <a class="button secondary" href="#letter" style="text-decoration: none;">打开祝福</a>
+        </div>
+        <div class="music-note" id="musicNote"></div>
+
+        <div class="photo-strip" aria-label="精选照片">
+          <article class="polaroid has-image" style="--tilt: -3deg">
+            <img src="assets/featured-1.jpg" alt="看这标准的正步，公园巡逻大队长上线！" />
+            <div class="photo-slot">照片 1<br />等待你的照片</div>
+            <p class="caption">看这标准的正步，公园巡逻大队长上线！</p>
+          </article>
+          <article class="polaroid has-image" style="--tilt: 2deg">
+            <img src="assets/featured-2.jpg" alt="快看这两个显眼包，嘴张得能塞下整个地球！" />
+            <div class="photo-slot">照片 2<br />可以是合照，也可以是他很可爱的样子</div>
+            <p class="caption">快看这两个显眼包，嘴张得能塞下整个地球！</p>
+          </article>
+          <article class="polaroid has-image" style="--tilt: -1.5deg">
+            <img src="assets/featured-3.jpg" alt="用命叠罗汉，咱们寝室排面杠杠的！" />
+            <div class="photo-slot">照片 3<br />把快乐定格成生日礼物</div>
+            <p class="caption">用命叠罗汉，咱们寝室排面杠杠的！</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner reveal">
+        <h2 class="section-title">想把温柔和热闹都送给你</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-mark">1</div>
+            <h3>愿你被偏爱</h3>
+            <p>愿你一直拥有被好好对待的底气，也永远记得自己值得所有真诚和温柔。</p>
+          </article>
+          <article class="card">
+            <div class="card-mark">2</div>
+            <h3>愿你有好运</h3>
+            <p>愿新的一岁，普通日子里有小惊喜，重要时刻里有大顺利。</p>
+          </article>
+          <article class="card">
+            <div class="card-mark">3</div>
+            <h3>愿你很快乐</h3>
+            <p>愿你笑的时候不用顾虑太多，喜欢的事都能慢慢开花结果。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner reveal">
+        <h2 class="section-title">24 岁生日，24 张快乐证据</h2>
+        <p class="gallery-intro">
+          精选的 3 张已经放在最上面，剩下的 21 张排成照片墙。
+          每张照片下面，都是它自己的名字，也是它想讲的小故事。
+        </p>
+        <div class="gallery-grid" id="galleryGrid" aria-label="21 张照片墙"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner reveal">
+        <h2 class="section-title">给你的 24 个小祝福</h2>
+        <p class="gallery-intro">
+          这些话不一定华丽，但都是真的。希望你翻到这里的时候，会觉得被认真惦记着。
+        </p>
+        <div class="wish-list" id="wishList"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner reveal">
+        <h2 class="section-title">从今天开始，继续收集好日子</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <h3>今天</h3>
+            <p>今天要把所有祝福都送给范永正宝宝。愿你醒来有好心情，出门遇见好天气，吃到喜欢的东西，也收到真心的爱。</p>
+          </article>
+          <article class="timeline-item">
+            <h3>这一岁</h3>
+            <p>愿你不用急着成为谁眼里的标准答案。慢慢来，走自己的节奏，喜欢的东西会更靠近你，想做的事情也会更顺利。</p>
+          </article>
+          <article class="timeline-item">
+            <h3>以后</h3>
+            <p>以后还会有很多值得纪念的日子。愿我们都能把普通生活过得亮一点，把相遇、陪伴和喜欢都好好珍藏。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter">
+      <div class="inner reveal">
+        <h2 class="section-title">写给范永正宝宝</h2>
+        <div class="letter">
+          <p>今天是属于你的日子，所以所有甜甜的、亮亮的、热烈又柔软的话，都想认真讲给你听。</p>
+          <p>感谢你们出现在我的生命里。</p>
+          <p>因为有你们在，很多平凡的瞬间都变得更有意义。希望新的一岁，你能继续做自己喜欢的事，见想见的人，走向更明亮、更自由的地方。</p>
+          <p>愿你永远有人惦记，永远有梦可追，也永远能在生活里找到属于自己的小确幸。</p>
+          <p>我想把这份祝福做成长长的一页，不是因为一句“生日快乐”不够，而是因为关于你的好，真的可以写很久很久。</p>
+          <p>希望你在未来的每一天里，都能拥有松弛的快乐、稳定的勇气、被坚定选择的安心，也能在不那么顺利的时候，知道自己从来不是孤零零的一个人。</p>
+          <p>如果世界偶尔吵闹，那就祝你心里有一个安静又柔软的小角落；如果生活偶尔辛苦，那就祝你总能遇见愿意陪你慢慢走的人。</p>
+          <p>新的一岁，愿范永正宝宝继续闪闪发光，继续可爱，继续自由，继续被这个世界温柔以待。</p>
+          <div class="signature">梁可</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner reveal wish-panel">
+        <h2 class="section-title">许个愿吧</h2>
+        <p class="subtitle">点一下蜡烛，今天的愿望会被认真收藏。</p>
+        <div class="cake" aria-hidden="true">
+          <div class="flame" id="flame"></div>
+          <div class="candle"></div>
+          <div class="cake-body"></div>
+          <div class="base"></div>
+        </div>
+        <button class="button" id="wishButton" type="button">吹灭蜡烛</button>
+        <div class="wish-message" id="wishMessage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with love by 梁可</footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+
+    const galleryPhotos = [
+      { src: "assets/gallery-1.jpg", caption: "把你骗进红底照，这辈子跑不掉啦！" },
+      { src: "assets/gallery-2.jpg", caption: "毕业啦！拉住仙女岚姐合影，看我们在后面比的超大爱心！" },
+      { src: "assets/gallery-3.jpg", caption: "毕业啦！拍立得里的我们宇宙最帅！" },
+      { src: "assets/gallery-4.jpg", caption: "别装无辜啦！我知道你肯定又在发呆！" },
+      { src: "assets/gallery-5.jpg", caption: "大半夜打手电装鬼，你俩这表情是想笑死我吗！" },
+      { src: "assets/gallery-6.jpg", caption: "大学四年，终于把这几个家伙熬成兄弟啦！" },
+      { src: "assets/gallery-7.jpg", caption: "躲厕所偷偷自拍，这装酷的小表情也是没谁啦！" },
+      { src: "assets/gallery-8.jpg", caption: "给娘娘请安，不给打赏就不平身！" },
+      { src: "assets/gallery-9.jpg", caption: "喝不了酒的我举起我的小饮料，今天照样把你们全干趴下！" },
+      { src: "assets/gallery-10.jpg", caption: "今天我们穿得人模人样，准备去闯荡江湖咯！" },
+      { src: "assets/gallery-11.jpg", caption: "母校再见啦，下次再来，我可就是社会人士咯！" },
+      { src: "assets/gallery-12.jpg", caption: "收到你送的手办啦！这傲娇的小白眼，肯定是在学你！" },
+      { src: "assets/gallery-13.jpg", caption: "手握抽象大扇子，我就是全寝室最靓的仔！" },
+      { src: "assets/gallery-14.jpg", caption: "睡得像只大懒猪，赶紧偷拍下来当表情包！" },
+      { src: "assets/gallery-15.jpg", caption: "睡衣大概是个异次元入口！" },
+      { src: "assets/gallery-16.jpg", caption: "说好陪我学习，结果自己先呼呼大睡啦！" },
+      { src: "assets/gallery-17.jpg", caption: "图我偷走啦！假装今天我也爬了华山，略略略！" },
+      { src: "assets/gallery-18.jpg", caption: "玩游戏输啦！看你变身无敌卫生纸怪兽！" },
+      { src: "assets/gallery-19.jpg", caption: "硬核魔改飞行棋，抽卡发大招，随时准备友尽！" },
+      { src: "assets/gallery-20.jpg", caption: "在大石头书上，是不是想偷偷吸收知识！" },
+      { src: "assets/gallery-21.jpg", caption: "这扇子虽是纸糊的，但我扇的是气质！" }
+    ];
+
+    const wishes = [
+      "愿你每天醒来都有一点期待。",
+      "愿你吃到喜欢的饭，见到想见的人。",
+      "愿你做决定时有勇气，也有好运气。",
+      "愿你疲惫的时候，总有人温柔接住你。",
+      "愿你的努力都有回声。",
+      "愿你想要的答案慢慢出现。",
+      "愿你被坚定地爱着。",
+      "愿你永远不用怀疑自己的珍贵。",
+      "愿你笑起来的时候，心里是真的轻松。",
+      "愿你一路有鲜花，也有坦荡的远方。",
+      "愿你的小愿望都被生活听见。",
+      "愿你不开心的时候，也能很快被治愈。",
+      "愿你保持可爱，也保持锋芒。",
+      "愿你在喜欢的事情里闪闪发光。",
+      "愿你有做自己的自由。",
+      "愿你遇见的人都真诚温暖。",
+      "愿你每一次出发都顺利。",
+      "愿你每一次回头都觉得值得。",
+      "愿你有很多很多被记录的快乐。",
+      "愿你心软的时候也被好好保护。",
+      "愿你新的一岁平安喜乐。",
+      "愿你的未来比想象中还要明亮。",
+      "愿你的 24 岁闪闪发光，热闹又浪漫。",
+      "愿范永正宝宝生日快乐，永远快乐。"
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    galleryPhotos.forEach((photo, index) => {
+      const card = document.createElement("article");
+      card.className = "mini-photo";
+
+      const img = document.createElement("img");
+      img.alt = photo.caption;
+      img.addEventListener("load", () => card.classList.add("has-image"));
+      img.src = photo.src;
+
+      const slot = document.createElement("div");
+      slot.className = "photo-slot";
+      slot.innerHTML = `照片 ${index + 1}<br>等待你的照片`;
+
+      const text = document.createElement("p");
+      text.textContent = photo.caption;
+
+      card.append(img, slot, text);
+      galleryGrid.appendChild(card);
+    });
+
+    const wishList = document.getElementById("wishList");
+    wishes.forEach((wish, index) => {
+      const line = document.createElement("div");
+      line.className = "wish-line";
+      line.innerHTML = `<strong>${String(index + 1).padStart(2, "0")}</strong>${wish}`;
+      wishList.appendChild(line);
+    });
+
+    const musicButton = document.getElementById("musicButton");
+    const musicNote = document.getElementById("musicNote");
+    const bgm = document.getElementById("bgm");
+
+    musicButton.addEventListener("click", async () => {
+      try {
+        if (bgm.paused) {
+          await bgm.play();
+          musicButton.textContent = "暂停 BGM";
+          musicNote.textContent = "音乐正在播放。";
+        } else {
+          bgm.pause();
+          musicButton.textContent = "播放 BGM";
+          musicNote.textContent = "音乐已暂停。";
+        }
+      } catch (error) {
+        musicNote.textContent = "音乐暂时没有加载成功，请刷新页面后再试。";
+      }
+    });
+
+    const colors = ["#ff7f9f", "#ffd166", "#95d5b2", "#ffcad4", "#f4978e"];
+
+    function burstConfetti() {
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2300);
+      }
+    }
+
+    document.getElementById("wishButton").addEventListener("click", () => {
+      const flame = document.getElementById("flame");
+      const message = document.getElementById("wishMessage");
+      flame.style.opacity = "0";
+      message.textContent = "愿望已收到，范永正宝宝生日快乐。";
+      burstConfetti();
+    });
+  </script>
+</body>
+</html>
